@@ -20,9 +20,9 @@ ul,ol{padding:0}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.25rem;padding:0 1.6rem;border-radius:2px;border:2px solid transparent;font:700 1rem/1 var(--body);text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.btn-primary{background:var(--orange);color:var(--ink)}
+.btn-primary{background:var(--orange);color:var(--ink);border-radius:10px}
 .btn-primary:hover{background:var(--orange-hi)}
-.btn-ghost{border-color:rgba(246,244,240,.4);color:var(--white);background:transparent}
+.btn-ghost{border-color:rgba(246,244,240,.4);color:var(--white);background:transparent;border-radius:10px}
 .btn-ghost:hover{border-color:var(--orange-hi);color:var(--orange-hi)}
 .btn-sm{min-height:2.6rem;padding:0 1.1rem;font-size:.95rem}
 

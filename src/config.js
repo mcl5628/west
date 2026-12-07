@@ -1,6 +1,6 @@
 /* ============ EDIT HERE ============ */
 export const CONFIG = {
-  whatsapp: "256743386839",   // WhatsApp number, country code first, no + or spaces
+  whatsapp: "256705552402",   // WhatsApp number, country code first, no + or spaces
   location: ""                // e.g. "Fort Portal, Uganda". Leave empty to hide.
 };
 export const CATS = { stone:"Stone cladding", tile:"Tile fixing", plan:"House planning", elec:"Electrical & camera installation", plumb:"Plumbing" };
