@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1a1b1d">
+<title>Site admin | West Consultants</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/admin.css">
+</head>
+<body>
+<p class="boot" id="boot">Loading…</p>
+
+<section class="login" id="login" hidden aria-labelledby="login-h">
+  <div class="login-art">
+    <div class="login-brand"><span class="brand-mark" aria-hidden="true">W</span><span class="login-brand-text"><span class="brand-name">West Consultants</span><span class="brand-sub">&amp; Civil Engineers</span></span></div>
+    <div>
+      <p class="login-tag" aria-hidden="true">For lasting<br><span>greatness.</span></p>
+      <p class="login-sub">Add your latest jobs, swap photos and update your phone numbers. No coding needed.</p>
+    </div>
+  </div>
+  <form class="login-form" id="login-form" novalidate>
+    <div>
+      <h1 id="login-h">Sign in</h1>
+      <p class="sub">Only the site owner can change what shows on the website.</p>
+    </div>
+    <div class="field"><label for="l-email">Email</label><input id="l-email" type="email" autocomplete="username" required></div>
+    <div class="field"><label for="l-pw">Password</label>
+      <div class="pw"><input id="l-pw" type="password" autocomplete="current-password" required><button type="button" class="pw-show" id="l-show" aria-pressed="false">Show</button></div>
+    </div>
+    <p class="login-err" id="login-err" role="alert"></p>
+    <button type="submit" class="btn btn-primary" id="l-submit">Sign in</button>
+    <p class="help">Forgot your password? Ask the person who built your website to reset it.</p>
+  </form>
+</section>
+
+<section class="fatal" id="fatal" hidden>
+  <div class="panel narrow">
+    <h1>Can't open the admin</h1>
+    <p id="fatal-msg" role="alert"></p>
+    <div class="row"><button type="button" class="btn btn-primary" id="fatal-retry">Try again</button></div>
+  </div>
+</section>
+
+<div class="app" id="app" hidden>
+
+<aside class="side">
+  <a class="brand" href="#projects">
+    <span class="brand-mark" aria-hidden="true">W</span>
+    <span class="brand-text"><span class="brand-name">West</span><span class="brand-sub">Site admin</span></span>
+  </a>
+  <nav class="nav" aria-label="Admin sections">
+    <a href="#projects" data-nav="projects"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/></svg><span>Projects</span></a>
+    <a href="#before-after" data-nav="before-after"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M8 10l-2 2 2 2M16 10l2 2-2 2"/></svg><span>Before and after</span></a>
+    <a href="#reviews" data-nav="reviews"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg><span>Reviews</span></a>
+    <a href="#details" data-nav="details"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Site details</span></a>
+  </nav>
+  <a class="viewsite" href="/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>View live site</span></a>
+</aside>
+
+<main class="main">
+
+<div class="local-note" role="note">
+  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+  <p id="note-text"><strong>Saved in this browser only.</strong> Changes show on your website in this browser. Other visitors will not see them until the site is connected to a database. Download a backup now and then.</p>
+  <button type="button" class="btn btn-line" id="note-backup">Download backup</button>
+  <button type="button" class="btn btn-line" id="note-signout" hidden>Sign out</button>
+</div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+
+<!-- ============ PROJECTS ============ -->
+<section data-view="projects" aria-labelledby="h-projects">
+  <header class="page-head">
+    <div>
+      <h1 id="h-projects">Projects</h1>
+      <p class="sub">These photos appear under Selected work on your website.</p>
+    </div>
+    <button type="button" class="btn btn-primary" id="add-project"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add project</button>
+  </header>
+  <div class="filters" id="p-filters" role="group" aria-label="Filter projects by trade"></div>
+  <p class="count" id="p-count"></p>
+  <div class="cards" id="p-cards"></div>
+  <div class="drop" id="p-drop">
+    <div class="drop-text">
+      <span class="drop-ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 16V5M7.5 9.5L12 5l4.5 4.5M5 19h14"/></svg></span>
+      <div><p class="drop-title">Drop photos here to add new projects</p><p class="sub">JPG or PNG. Big photos are shrunk so your site stays fast.</p></div>
+    </div>
+    <button type="button" class="btn btn-dark" id="p-choose">Choose photos</button>
+    <input type="file" id="p-files" accept="image/*" multiple hidden>
+  </div>
+</section>
+
+<!-- ============ BEFORE AND AFTER ============ -->
+<section data-view="before-after" aria-labelledby="h-ba" hidden>
+  <header class="page-head">
+    <div>
+      <h1 id="h-ba">Before and after</h1>
+      <p class="sub">Each pair becomes a slider on your website. Visitors drag to compare.</p>
+    </div>
+    <button type="button" class="btn btn-primary" id="add-pair"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New pair</button>
+  </header>
+  <div class="ba-layout">
+    <div class="pair-list-wrap">
+      <h2 class="eyebrow" id="pair-count"></h2>
+      <ul class="pair-list" id="pair-list"></ul>
+    </div>
+    <div class="editor" id="pair-editor"></div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section data-view="reviews" aria-labelledby="h-reviews" hidden>
+  <header class="page-head">
+    <div>
+      <h1 id="h-reviews">Reviews</h1>
+      <p class="sub">What clients say about your work. They appear under What clients say on your website.</p>
+    </div>
+    <button type="button" class="btn btn-primary" id="add-review"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add review</button>
+  </header>
+  <p class="tip">Only add reviews that real clients gave you, and ask them first. Use their own words. The section stays hidden on your website until there is at least one review shown.</p>
+  <p class="count" id="r-count"></p>
+  <div class="cards" id="r-cards"></div>
+</section>
+
+<!-- ============ SITE DETAILS ============ -->
+<section data-view="details" aria-labelledby="h-details" hidden>
+  <header class="page-head">
+    <div>
+      <h1 id="h-details">Site details</h1>
+      <p class="sub">Your contact details. They update everywhere on the website at once.</p>
+    </div>
+  </header>
+  <form class="panel narrow" id="details-form" autocomplete="off" onsubmit="return false">
+    <div class="grid2">
+      <div class="field"><label for="d-phone1">Phone number 1</label><input id="d-phone1" type="tel" inputmode="tel"></div>
+      <div class="field"><label for="d-phone2">Phone number 2</label><input id="d-phone2" type="tel" inputmode="tel" aria-describedby="d-phone2-help"><p class="help" id="d-phone2-help">Leave empty to hide it.</p></div>
+    </div>
+    <div class="field"><label for="d-wa">WhatsApp number</label><input id="d-wa" type="tel" inputmode="tel" aria-describedby="d-wa-help"><p class="help" id="d-wa-help">Messages from the contact form arrive here. A number starting with 0 is turned into +256 for you.</p></div>
+    <div class="field"><label for="d-loc">Where you are based</label><input id="d-loc" type="text" placeholder="Town or area, for example Kampala" aria-describedby="d-loc-help"><p class="help" id="d-loc-help">Optional. Leave it empty and the website will not show a location.</p></div>
+  </form>
+
+  <h2 class="eyebrow space">Backup and reset</h2>
+  <div class="panel narrow">
+    <p class="sub" id="backup-text">Everything you add here is kept in this browser on this device. A backup file holds your projects, photos and details, so you can move them to another browser or restore them.</p>
+    <div class="row">
+      <button type="button" class="btn btn-dark" id="backup">Download backup</button>
+      <button type="button" class="btn btn-line" id="restore">Restore from backup</button>
+      <input type="file" id="restore-file" accept="application/json,.json" hidden>
+      <button type="button" class="btn btn-line" id="migrate" hidden>Upload what I saved in this browser</button>
+      <button type="button" class="btn btn-danger" id="reset">Reset to the original site</button>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<!-- project dialog -->
+<dialog id="pdlg" aria-labelledby="pdlg-title">
+  <form method="dialog" class="dlg" id="pform">
+    <h2 id="pdlg-title">Project</h2>
+    <div class="photo-box chamfer" id="pd-photo"></div>
+    <div class="row">
+      <button type="button" class="btn btn-line" id="pd-pick">Choose photo</button>
+      <button type="button" class="btn btn-quiet" id="pd-remove">Remove photo</button>
+      <input type="file" id="pd-file" accept="image/*" hidden>
+    </div>
+    <div class="field"><label for="pd-title">Project name</label><input id="pd-title" type="text" required maxlength="80"></div>
+    <div class="field"><label for="pd-cat">Trade</label><select id="pd-cat"></select></div>
+    <button type="button" class="switch-row" id="pd-show" role="switch" aria-checked="true"><span>Show on my website</span><span class="sw" aria-hidden="true"></span></button>
+    <div class="dlg-foot">
+      <button type="button" class="btn btn-quiet danger" id="pd-delete">Delete project</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-line" id="pd-cancel">Cancel</button>
+      <button type="submit" class="btn btn-primary" id="pd-save">Save project</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- review dialog -->
+<dialog id="rdlg" aria-labelledby="rdlg-title">
+  <form method="dialog" class="dlg" id="rform">
+    <h2 id="rdlg-title">Review</h2>
+    <div class="field"><label for="rd-text">What the client said</label><textarea id="rd-text" required maxlength="600" rows="5"></textarea><p class="help" id="rd-count">0 of 600 characters</p></div>
+    <div class="grid2">
+      <div class="field"><label for="rd-name">Client name</label><input id="rd-name" type="text" required maxlength="60" autocomplete="off"></div>
+      <div class="field"><label for="rd-place">Where (optional)</label><input id="rd-place" type="text" maxlength="60" placeholder="For example Fort Portal" autocomplete="off"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="rd-cat">Work done (optional)</label><select id="rd-cat"></select></div>
+      <div class="field"><label for="rd-stars">Stars</label><select id="rd-stars"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option><option value="0">No stars</option></select></div>
+    </div>
+    <button type="button" class="switch-row" id="rd-show" role="switch" aria-checked="true"><span>Show on my website</span><span class="sw" aria-hidden="true"></span></button>
+    <div class="dlg-foot">
+      <button type="button" class="btn btn-quiet danger" id="rd-delete">Delete review</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-line" id="rd-cancel">Cancel</button>
+      <button type="submit" class="btn btn-primary">Save review</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="/src/admin.js"></script>
+</body>
+</html>

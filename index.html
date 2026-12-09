@@ -36,11 +36,12 @@
         <li><a href="#services">Services</a></li>
         <li><a href="#work">Work</a></li>
         <li><a href="#before-after">Before and after</a></li>
+        <li id="nav-reviews" style="display:none"><a href="#reviews">Reviews</a></li>
         <li><a href="#process">Process</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <a class="btn btn-primary btn-sm head-call" href="tel:+256743386839"><svg class="ic"><use href="#ico-phone"/></svg>Call now</a>
+    <a class="btn btn-primary btn-sm head-call" href="tel:+256743386839" data-tel="1"><svg class="ic"><use href="#ico-phone"/></svg>Call now</a>
     <button class="menu-btn" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
 </header>
@@ -54,7 +55,7 @@
     <p class="hero-sub">Stone cladding, tile fixing, house planning, electrical and camera installation, and plumbing, from one team.</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="#contact">Request a quote</a>
-      <a class="btn btn-ghost" href="tel:+256743386839"><svg class="ic"><use href="#ico-phone"/></svg>Call 0743 386 839</a>
+      <a class="btn btn-ghost" href="tel:+256743386839" data-tel="1"><svg class="ic"><use href="#ico-phone"/></svg>Call <span data-tel-text="1">0743 386 839</span></a>
     </div>
   </div>
   <ul class="trades" aria-label="Our trades">
@@ -176,6 +177,17 @@
   </div>
 </section>
 
+<section class="on-paper" id="reviews" style="display:none">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What clients say</h2>
+      <p class="lede">Words from people we have built for.</p>
+    </div>
+    <ul class="reviews" id="reviews-list"></ul>
+    <p class="reviews-cta">Worked with us? <a class="link" data-review href="https://wa.me/256743386839" target="_blank" rel="noopener">Share your review on WhatsApp</a></p>
+  </div>
+</section>
+
 <section class="on-slate" id="process">
   <div class="wrap">
     <div class="sec-head">
@@ -197,10 +209,10 @@
       <h2>Tell us about your site</h2>
       <p class="lede">Call us, or send the details and we pick it up on WhatsApp.</p>
       <ul class="phones">
-        <li><a class="phone" href="tel:+256743386839"><svg class="ic"><use href="#ico-phone"/></svg>0743 386 839</a></li>
-        <li><a class="phone" href="tel:+256795540717"><svg class="ic"><use href="#ico-phone"/></svg>0795 540 717</a></li>
+        <li><a class="phone" href="tel:+256743386839" data-tel="1"><svg class="ic"><use href="#ico-phone"/></svg><span data-tel-text="1">0743 386 839</span></a></li>
+        <li><a class="phone" href="tel:+256795540717" data-tel="2"><svg class="ic"><use href="#ico-phone"/></svg><span data-tel-text="2">0795 540 717</span></a></li>
       </ul>
-      <a class="btn btn-ghost" data-wa href="https://wa.me/256705552402" target="_blank" rel="noopener"><svg class="ic"><use href="#ico-chat"/></svg>Message on WhatsApp</a>
+      <a class="btn btn-ghost" data-wa href="https://wa.me/256743386839" target="_blank" rel="noopener"><svg class="ic"><use href="#ico-chat"/></svg>Message on WhatsApp</a>
       <p class="loc" id="loc" hidden></p>
     </div>
 
@@ -231,14 +243,14 @@
 
 <footer>
   <div class="wrap foot">
-    <div><strong>West Consultants &amp; Civil Engineers</strong>For lasting greatness. &copy; <span id="yr">2026</span></div>
-    <div class="foot-phones"><a href="tel:+256743386839">0743 386 839</a><a href="tel:+256795540717">0795 540 717</a></div>
+    <div><strong>West Consultants &amp; Civil Engineers</strong>For lasting greatness. &copy; <span id="yr">2026</span><a class="foot-review" data-review href="https://wa.me/256743386839" target="_blank" rel="noopener">Leave a review</a></div>
+    <div class="foot-phones"><a href="tel:+256743386839" data-tel="1"><span data-tel-text="1">0743 386 839</span></a><a href="tel:+256795540717" data-tel="2"><span data-tel-text="2">0795 540 717</span></a></div>
   </div>
 </footer>
 
 <div class="dock">
-  <a class="btn btn-primary" href="tel:+256743386839"><svg class="ic"><use href="#ico-phone"/></svg>Call</a>
-  <a class="btn btn-ghost" data-wa href="https://wa.me/256705552402" target="_blank" rel="noopener"><svg class="ic"><use href="#ico-chat"/></svg>WhatsApp</a>
+  <a class="btn btn-primary" href="tel:+256743386839" data-tel="1"><svg class="ic"><use href="#ico-phone"/></svg>Call</a>
+  <a class="btn btn-ghost" data-wa href="https://wa.me/256743386839" target="_blank" rel="noopener"><svg class="ic"><use href="#ico-chat"/></svg>WhatsApp</a>
 </div>
 
 <dialog id="lb" aria-label="Project photo">
