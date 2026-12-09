@@ -34,7 +34,7 @@ ul,ol{padding:0}
 .site-head .head-row::after,.dock::after{content:"";position:absolute;inset:55% 14px -14px;z-index:-2;background:#000;opacity:.5;filter:blur(16px);border-radius:12px}
 .site-head.is-solid .head-row::before,.site-head:has(.nav.open) .head-row::before,.dock::before{background:rgba(40,42,45,.92)}
 .brand{display:flex;align-items:center;gap:.75rem;text-decoration:none}
-.brand-mark{width:36px;height:36px;display:grid;place-items:center;background:var(--orange);color:var(--ink);font:800 1.4rem/1 var(--display);clip-path:polygon(0 0,68% 0,100% 32%,100% 100%,32% 100%,0 68%)}
+.brand-mark{width:46px;height:40px;flex:none;color:var(--orange)}
 .brand-text{display:grid;line-height:1.05}
 .brand-name{font:800 1.45rem/1 var(--display);text-transform:uppercase;letter-spacing:.01em}
 .brand-sub{font-size:.72rem;color:var(--muted)}
@@ -225,6 +225,7 @@ dialog img{max-width:100%;max-height:78vh;margin:0 auto}
 /* footer + dock */
 footer{padding:3rem 0 3.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
 .foot{display:grid;gap:1.25rem}
+.foot-mark{display:block;width:56px;height:49px;color:var(--orange);margin-bottom:.8rem}
 .foot strong{display:block;color:var(--white);font:800 1.5rem/1 var(--display);text-transform:uppercase;margin-bottom:.35rem}
 .foot a{text-decoration:none;color:var(--white)}
 .foot-phones{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}

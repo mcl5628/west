@@ -1,7 +1,7 @@
 /* ============ EDIT HERE ============ */
 export const CONFIG = {
   whatsapp: "256743386839",   // WhatsApp number, country code first, no + or spaces
-  location: ""                // e.g. "Fort Portal, Uganda". Leave empty to hide.
+  location: "Kamapala, Uganda"                // e.g. "Fort Portal, Uganda". Leave empty to hide.
 };
 /* Supabase (the database behind the admin page). Leave both empty to keep the admin browser-only.
    Fill both in to turn on the real login and let every visitor see what you change.
